@@ -12,16 +12,20 @@ print(data.info())
 print()
 
 data=data["study_hours","class_attendance","sleep_quality","exam_difficulty","exam_score"]
-data.columns=('Study Hours','Attendance','Sleep Quality''Difficulty','Score')
+data.columns=('Study_Hours','Attendance','Sleep_Quality''Difficulty','Score')
 
-top_hours=pd.DataFrame(data.groupby('score')['Study Hours']sum().nlargest(10).sort_values(ascending=False))
-f1=px.scatter(top_hours,x=top_hours.index,y='Study Hours',size='Study Hours',size_max=120,color=top_hours.index,title='Top scores by Study Hours')
+top_hours=pd.DataFrame(data.groupby('Score')['Study_Hours'].sum().nlargest(10).sort_values(ascending=False))
+f1=px.scatter(top_hours,x=top_hours.index,y='Study_Hours',size='Study_Hours',size_max=120,color=top_hours.index,title='Top scores by Study Hours')
 f1.write_html('F1.html', auto_open=True)
 
-top_attendance=pd.DataFrame(data.groupby('score')['Attendance']sum().nlargest(10).sort_values(ascending=False))
+top_attendance=pd.DataFrame(data.groupby('Score')['Attendance'].sum().nlargest(10).sort_values(ascending=False))
 f2=px.scatter(top_hours,x=top_hours.index,y='Attendance',size='Attendance',size_max=120,color=top_hours.index,title='Top scores by Attendance')
 f2.write_html('F2.html', auto_open=True)
 
-top_attendance=pd.DataFrame(data.groupby('score')['Attendance']sum().nlargest(10).sort_values(ascending=False))
-f3=px.scatter(top_hours,x=top_hours.index,y='Attendance',size='Attendance',size_max=120,color=top_hours.index,title='Top scores by Attendance')
-f3.write_html('F2.html', auto_open=True)
+top_quality=pd.DataFrame(data.groupby('Score')['Sleep_Quality'].sum().nlargest(10).sort_values(ascending=False))
+f3=px.scatter(top_hours,x=top_hours.index,y='Sleep_Quality',size='Sleep_Quality',size_max=120,color=top_hours.index,title='Top scores by Sleep Quality')
+f3.write_html('F3.html', auto_open=True)
+
+top_dif=pd.DataFrame(data.groupby('Score')['Difficulty'].sum().nlargest(10).sort_values(ascending=False))
+f4=px.scatter(top_hours,x=top_hours.index,y='Difficulty',size='Difficulty',size_max=120,color=top_hours.index,title='Top scores by Difficulty')
+f4.write_html('F4.html', auto_open=True)
